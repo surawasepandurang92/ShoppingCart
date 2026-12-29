@@ -1,0 +1,55 @@
+﻿@model ShoppingCart.Models.Product
+
+@{
+    Layout = null;
+}
+
+<html>
+<head>
+    <title>Product Form</title>
+
+    <link rel="stylesheet"
+          href="@Url.Content("~/lib/bootstrap/dist/css/bootstrap.min.css")" />
+</head>
+
+<body class="container mt-4">
+
+    <h2>@(Model.ProductID == 0 ? "Insert Product" : "Update Product")</h2>
+
+    <form method="post" action="/Admin/Save">
+
+        @Html.AntiForgeryToken()
+
+        <input type="hidden" name="id"
+               value="@Model.ProductID" />
+
+        <label>Product Name</label>
+
+        <input name="productName" value="@Model.ProductName"
+               class="form-control mb-3" required />
+
+        <label>Cost</label>
+
+        <input type="number" name="cost" value="@Model.Cost"
+               class="form-control mb-3" min="0" required />
+
+        <label>Image Path</label>
+
+        <input name="productImage" value="@Model.ProductImage"
+               class="form-control mb-3" required />
+
+        <label>Category</label>
+
+        @Html.DropDownList("categoryId",
+            (Microsoft.AspNetCore.Mvc.Rendering.SelectList)ViewBag.Categories,
+            "Select Category",
+            new { @class = "form-select mb-3", required = "required" })
+
+        <button class="btn btn-success">Save</button>
+
+        <a href="/Admin/Index" class="btn btn-secondary">Cancel</a>
+
+    </form>
+
+</body>
+</html>
