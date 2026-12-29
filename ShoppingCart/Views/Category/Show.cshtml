@@ -1,0 +1,57 @@
+﻿@model IEnumerable<ShoppingCart.Models.Category>
+
+@{
+    Layout = null;
+}
+
+<html>
+<head>
+    <title>Shopping Cart</title>
+
+    <link rel="stylesheet"
+          href="@Url.Content("~/lib/bootstrap/dist/css/bootstrap.min.css")" />
+
+</head>
+
+<body class="container mt-4">
+
+    <h1 class="text-center mb-4">Shopping Cart</h1>
+
+    <table class="table table-bordered table-striped text-center align-middle">
+
+        <thead class="table-dark">
+            <tr>
+                <th>Category ID</th>
+                <th>Category Name</th>
+                <th>Category Image</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var category in Model)
+            {
+                <tr>
+                    <td>@category.CategoryId</td>
+
+                    <td>@category.CategoryName</td>
+
+                  
+
+                    <td>
+                        <a href="@Url.Action("Show", "Product", new { id = category.CategoryId })">
+
+                            <img src="@Url.Content(category.CategoryImagePath)"
+                                 alt="@category.CategoryName"
+                                 class="img-fluid border rounded m-2 p-2"
+                                 style="width:200px; cursor:pointer;" />
+
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+
+    </table>
+
+</body>
+</html>
