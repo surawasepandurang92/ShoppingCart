@@ -1,0 +1,68 @@
+﻿@model IEnumerable<ShoppingCart.Models.Product>
+
+@{
+    Layout = null;
+}
+
+<html>
+<head>
+    <title>Products</title>
+
+    <link rel="stylesheet"
+          href="@Url.Content("~/lib/bootstrap/dist/css/bootstrap.min.css")" />
+</head>
+
+<body class="container mt-4">
+
+    <h1>Products</h1>
+
+    <a href="/Category/Show" class="btn btn-primary">
+        Back to Categories
+    </a>
+
+    <hr />
+
+    <div class="row">
+
+        @foreach (var product in Model)
+        {
+            <div class="col-md-3">
+
+                <div class="border rounded m-2 p-3 text-center">
+
+                    <img src="@Url.Content(product.ProductImage)"
+                         alt="@product.ProductName"
+                         class="img-fluid"
+                         style="height:200px; object-fit:contain;" />
+
+                    <hr />
+
+                    <h3>@product.ProductName</h3>
+
+                    <h4>₹ @product.Cost</h4>
+
+                    <form method="post"
+                          action="@Url.Action("AddToCart", "Product")">
+
+                        @Html.AntiForgeryToken()
+
+                        <input type="hidden"
+                               name="productId"
+                               value="@product.ProductID" />
+
+                        <button type="submit"
+                                class="btn btn-success w-100 mt-2">
+                            Add to Cart
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+        }
+
+    </div>
+
+</body>
+</html>
