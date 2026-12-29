@@ -1,0 +1,17 @@
+.vs/
+.vscode/
+.idea/
+[Bb]in/
+[Oo]bj/
+*.user
+*.suo
+*.zip
+*.log
+*.mdf
+*.ldf
+*.bak
+*.pfx
+.env*
+appsettings.Local.json
+**/PublishProfiles/
+TestResults/
